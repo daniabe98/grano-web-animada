@@ -11,3 +11,40 @@
   --curva-suave: cubic-bezier(.2, .8, .2, 1);    /* llega frenando */
   --curva-rebote: cubic-bezier(.34, 1.56, .64, 1); /* pequeño rebote */
 }
+/* ---------- 2. INTERACCIÓN ---------- */
+
+/* Botones: se elevan al pasar y se hunden al pulsar = feedback */
+.boton {
+  transition: transform var(--dur-rapida) var(--curva-suave),
+              box-shadow var(--dur-media) var(--curva-suave);
+}
+.boton:active { transform: scale(.96); }
+
+/* Subrayado del menú que crece desde la izquierda: orienta */
+.menu a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--acento);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-media) var(--curva-suave);
+}
+.menu a:focus-visible::after { transform: scaleX(1); }
+
+/* Foco siempre visible para quien navega con teclado */
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+
+/* El hover, solo en dispositivos con ratón (en móvil se queda "pegado") */
+@media (hover: hover) {
+  .boton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(43 29 22 / .25); }
+  .menu a:hover::after { transform: scaleX(1); }
+}
+
+/* Etiqueta flotante: sube y se encoge al escribir (microinteracción) */
+.campo { position: relative; display: block; }
+.campo label {
+  position: absolute; left: 1rem; top: .85rem; pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--dur-media) var(--curva-suave), opacity var(--dur-media);
+}
+.campo input { padding-top: 1.3rem; padding-bottom: .4rem; }
+.campo input:focus + label,
+.campo input:not(:placeholder-shown) + label { transform: translateY(-.6rem) scale(.75); opacity: .8; }
