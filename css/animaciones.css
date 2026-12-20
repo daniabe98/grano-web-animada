@@ -56,7 +56,7 @@
    elevación. También activo el subrayado de los enlaces del menú al
    pasar el ratón sobre ellos. */
 @media (hover: hover) {
-  .boton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(43 29 22 / .25); }
+  .boton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(41 28 23 / .25); }
   .menu a:hover::after { transform: scaleX(1); }
 }
 
@@ -163,7 +163,7 @@
 .carta__cara {
   position: absolute; inset: 0;
   display: grid; place-content: center; text-align: center;
-  background: #fff;
+  background: var(--hielo);
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .carta__dorso { background: var(--cafe); transform: rotateY(180deg); }
