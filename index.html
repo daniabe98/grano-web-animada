@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grano · Café de especialidad</title>
+  <meta name="description" content="Cafetería de especialidad: carta, proceso y reservas de catas.">
+  <!-- Dos hojas separadas: el diseño y la capa de movimiento -->
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/animaciones.css">
+</head>
+<body>
+  <!-- Accesibilidad: saltar el menú con el teclado -->
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- CABECERA: logo y menú, fija al hacer scroll -->
+  <header class="cabecera">
+    <a class="logo" href="#inicio">Grano<span>.</span></a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#reserva">Reserva</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO: la taza es decorativa (aria-hidden), el mensaje va en el h1 -->
+    <section id="inicio" class="hero">
+      <div class="taza" aria-hidden="true">
+        <span class="vapor"></span><span class="vapor"></span><span class="vapor"></span>
+      </div>
+      <p class="hero__pre">Café de especialidad · Valencia</p>
+      <h1 class="hero__titulo">Cada taza, <em>una historia</em>.</h1>
+      <p class="hero__texto">Tostamos cada semana granos de pequeños productores y los preparamos sin prisa.</p>
+      <a class="boton" href="#carta">Ver la carta</a>
+    </section>
+
+    <!-- CARTA: cada tarjeta tiene frente y dorso; tabindex permite girarla con foco -->
+    <section id="carta" class="seccion">
+      <h2>La carta</h2>
+      <p class="seccion__intro">Pasa el ratón o toca cada café para descubrir su origen.</p>
+      <div class="rejilla">
+        <article class="carta" tabindex="0">
+          <div class="carta__cara carta__frente"><span class="carta__icono" aria-hidden="true">☕</span><h3>Espresso</h3><p>2,20 €</p></div>
+          <div class="carta__cara carta__dorso"><h3>Etiopía · Yirgacheffe</h3><p>Notas florales y cítricas. Tueste claro.</p></div>
+        </article>
+        <article class="carta" tabindex="0">
+          <div class="carta__cara carta__frente"><span class="carta__icono" aria-hidden="true">🥛</span><h3>Flat white</h3><p>3,10 €</p></div>
+          <div class="carta__cara carta__dorso"><h3>Colombia · Huila</h3><p>Caramelo y chocolate con leche. Tueste medio.</p></div>
+        </article>
+        <article class="carta" tabindex="0">
+          <div class="carta__cara carta__frente"><span class="carta__icono" aria-hidden="true">🧊</span><h3>Cold brew</h3><p>3,50 €</p></div>
+          <div class="carta__cara carta__dorso"><h3>Brasil · Cerrado</h3><p>Dulce y redondo, 18 horas en frío.</p></div>
+        </article>
+        <article class="carta" tabindex="0">
+          <div class="carta__cara carta__frente"><span class="carta__icono" aria-hidden="true">⏳</span><h3>Filtro V60</h3><p>3,80 €</p></div>
+          <div class="carta__cara carta__dorso"><h3>Kenia · Nyeri</h3><p>Frutos rojos y acidez brillante.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROCESO: lista ordenada porque los pasos son una secuencia -->
+    <section id="proceso" class="seccion">
+      <h2>Del grano a la taza</h2>
+      <ol class="pasos">
+        <li class="paso"><b>01</b><h3>Selección</h3><p>Compramos directamente a fincas pequeñas.</p></li>
+        <li class="paso"><b>02</b><h3>Tueste</h3><p>Cada lunes, en lotes de cinco kilos.</p></li>
+        <li class="paso"><b>03</b><h3>Reposo</h3><p>Una semana para que el grano desarrolle su sabor.</p></li>
+        <li class="paso"><b>04</b><h3>Preparación</h3><p>Molido al momento y con agua a 93 grados.</p></li>
+      </ol>
+    </section>
+
+    <!-- RESERVA: el label va DESPUÉS del input para poder animarlo con CSS -->
+    <section id="reserva" class="seccion reserva">
+      <h2>Reserva tu cata</h2>
+      <form class="formulario" aria-label="Reserva de cata">
+        <div class="campo">
+          <input id="nombre" name="nombre" placeholder=" " autocomplete="name">
+          <label for="nombre">Tu nombre</label>
+        </div>
+        <div class="campo">
+          <input id="correo" name="correo" type="email" placeholder=" " autocomplete="email">
+          <label for="correo">Tu correo</label>
+        </div>
+        <!-- type="button": en este proyecto no se envía a ningún servidor -->
+        <button class="boton" type="button">Reservar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Grano · Proyecto de la sesión extra de Diseño de Interfaces</p>
+  </footer>
+</body>
+</html>
