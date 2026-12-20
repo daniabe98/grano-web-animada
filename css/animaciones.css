@@ -1,26 +1,36 @@
-/* ==========================================================
-   animaciones.css · La capa de movimiento
-   Carácter: cálido y pausado, como una cafetería tranquila
-   ========================================================== */
-
-/* ---------- 1. TOKENS DE MOVIMIENTO ---------- */
+/* Defino las variables de movimiento de forma global para poder
+   reutilizarlas en las distintas animaciones de la página y modificarlas
+   todas desde un mismo sitio. La primera curva genera una transición
+   suave, mientras que la última genera un pequeño rebote al llegar al
+   final. */
 :root {
-  --dur-rapida: 160ms;   /* respuesta a hover y pulsaciones */
-  --dur-media: 320ms;    /* subrayados y etiquetas */
-  --dur-lenta: 700ms;    /* entradas y giros de tarjeta */
-  --curva-suave: cubic-bezier(.2, .8, .2, 1);    /* llega frenando */
-  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1); /* pequeño rebote */
+  --dur-rapida: 160ms;
+  --dur-media: 320ms;
+  --dur-lenta: 700ms;
+  --curva-suave: cubic-bezier(.2, .8, .2, 1);
+  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1);
 }
-/* ---------- 2. INTERACCIÓN ---------- */
 
-/* Botones: se elevan al pasar y se hunden al pulsar = feedback */
+/* Al utilizar transition podemos configurar cómo cambia cada propiedad.
+   En este caso utilizo la curva suave tanto para transform como para
+   box-shadow. Después, mediante :active, hago que al pulsar el botón se
+   reduzca al 96 % de su tamaño original para que el usuario perciba que
+   está interactuando con él. */
 .boton {
   transition: transform var(--dur-rapida) var(--curva-suave),
               box-shadow var(--dur-media) var(--curva-suave);
 }
 .boton:active { transform: scale(.96); }
 
-/* Subrayado del menú que crece desde la izquierda: orienta */
+/* Utilizo el pseudoelemento ::after para crear una línea después del
+   contenido del enlace sin tener que añadir etiquetas HTML. Le doy una
+   posición absoluta tomando como referencia el enlace, que tiene una
+   posición relativa.
+
+   Cuando el enlace recibe el foco visible, la línea pasa de una escala
+   horizontal de 0 a 1, creciendo de izquierda a derecha con la duración
+   media que he definido anteriormente. Esto permite al usuario
+   identificar qué elemento tiene el foco. */
 .menu a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
   background: var(--acento);
@@ -29,16 +39,38 @@
 }
 .menu a:focus-visible::after { transform: scaleX(1); }
 
-/* Foco siempre visible para quien navega con teclado */
+/* Este bloque genera una línea alrededor del elemento que tiene el foco.
+   Esto mejora la accesibilidad, ya que permite a las personas que
+   navegan utilizando el teclado, en este caso mediante el tabulador,
+   identificar por dónde se van desplazando y qué elemento tiene el foco
+   en cada momento. */
 :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
 
-/* El hover, solo en dispositivos con ratón (en móvil se queda "pegado") */
+/* Utilizo @media (hover: hover) para comprobar si el dispositivo permite
+   realizar hover, ya que en un ordenador podemos pasar el ratón por
+   encima de un elemento, mientras que en una pantalla táctil normalmente
+   tenemos que pulsarlo directamente.
+
+   En este caso, al pasar el ratón por encima de un botón, genero una
+   sombra y lo desplazo verticalmente hacia arriba para dar sensación de
+   elevación. También activo el subrayado de los enlaces del menú al
+   pasar el ratón sobre ellos. */
 @media (hover: hover) {
   .boton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgb(43 29 22 / .25); }
   .menu a:hover::after { transform: scaleX(1); }
 }
 
-/* Etiqueta flotante: sube y se encoge al escribir (microinteracción) */
+/* En este bloque utilizo una posición relativa en el contenedor para
+   poder posicionar la etiqueta de forma absoluta dentro del campo del
+   formulario.
+
+   Cuando el usuario selecciona el campo, desplazo la etiqueta hacia
+   arriba, reduzco su tamaño al 75 % y disminuyo ligeramente su opacidad
+   para dejar espacio al texto que se va a introducir.
+
+   También compruebo si el campo contiene texto para que, cuando el
+   usuario cambie el foco a otro elemento, la etiqueta se mantenga en la
+   parte superior y no se superponga al contenido que ha escrito. */
 .campo { position: relative; display: block; }
 .campo label {
   position: absolute; left: 1rem; top: .85rem; pointer-events: none;
@@ -48,14 +80,29 @@
 .campo input { padding-top: 1.3rem; padding-bottom: .4rem; }
 .campo input:focus + label,
 .campo input:not(:placeholder-shown) + label { transform: translateY(-.6rem) scale(.75); opacity: .8; }
-/* ---------- 3. ANIMACIONES CON @KEYFRAMES ---------- */
 
-/* Usa "translate" (no "transform") para no pisar el hover del botón */
+/* Utilizo @keyframes para definir una animación personalizada a la que
+   llamo aparecer, que permite animar la entrada de los elementos de la
+   portada.
+
+   Inicialmente hago que los elementos sean invisibles mediante opacity:
+   0 y los desplazo 24 píxeles hacia abajo con translate. Durante la
+   animación recuperan sus valores originales, siendo visibles y
+   volviendo a su posición inicial. */
 @keyframes aparecer {
   from { opacity: 0; translate: 0 24px; }
 }
 
-/* Entrada escalonada del hero: guía la lectura de arriba abajo */
+/* En este bloque utilizo la animación aparecer que he definido
+   anteriormente junto con las variables de duración lenta y curva suave
+   para conseguir una entrada sin rebotes.
+
+   Como la portada se compone de varios elementos, utilizo
+   animation-delay para que cada uno espere su turno para aparecer,
+   aumentando el retraso en 120 ms respecto al anterior.
+
+   Utilizo both para que los elementos permanezcan invisibles mientras
+   esperan y mantengan su estado final al terminar la animación. */
 .hero__pre, .hero__titulo, .hero__texto, .hero .boton {
   animation: aparecer var(--dur-lenta) var(--curva-suave) both;
 }
@@ -63,7 +110,19 @@
 .hero__texto  { animation-delay: 240ms; }
 .hero .boton  { animation-delay: 360ms; }
 
-/* Vapor de la taza: decorativo, en bucle y muy sutil */
+/* En este caso defino una nueva animación para simular el vapor que
+   desprende una taza de café caliente.
+
+   Distingo diferentes momentos de la animación mediante porcentajes en
+   los que cambia la opacidad del vapor. Además, utilizo translateY para
+   desplazarlo hacia arriba y scaleX para que se vaya ensanchando a
+   medida que asciende y desaparece.
+
+   Configuro la animación con infinite para que se repita de forma
+   indefinida. Después utilizo la pseudoclase nth-child para seleccionar
+   el segundo y tercer elemento de la clase vapor y retrasar su
+   aparición, consiguiendo que el vapor salga de forma escalonada y más
+   natural. */
 @keyframes vapor {
   0%   { opacity: 0;  transform: translateY(8px) scaleX(1); }
   40%  { opacity: .8; }
@@ -72,16 +131,35 @@
 .vapor { animation: vapor 3s ease-out infinite; }
 .vapor:nth-child(2) { animation-delay: .8s; }
 .vapor:nth-child(3) { animation-delay: 1.6s; }
-/* ---------- 4. TARJETAS 3D ---------- */
 
-/* La tarjeta gira sobre el eje Y; perspective() da la profundidad */
+/* Configuro los parámetros de la animación que permite el giro de las
+   tarjetas. En este caso hago que cambie el cursor al pasar por encima
+   para indicar que se puede interactuar con ellas.
+
+   Utilizo perspective para generar un efecto de profundidad al dar la
+   vuelta a la tarjeta. Cuanto menor es su valor, más pronunciado es el
+   efecto.
+
+   Utilizo rotateY para que la tarjeta pivote sobre su eje vertical y
+   preserve-3d para mantener la posición tridimensional de los elementos
+   hijos. */
 .carta {
   position: relative; background: none; cursor: pointer;
   transform: perspective(900px) rotateY(0);
   transform-style: preserve-3d;
   transition: transform var(--dur-lenta) var(--curva-suave);
 }
-/* Las dos caras, superpuestas; la de atrás no se ve al estar girada */
+
+/* En este bloque configuro las dos caras de las tarjetas de precios.
+   Utilizo position: absolute e inset: 0 para superponer ambas caras y
+   centro su contenido mediante grid y place-content: center.
+
+   Después utilizo backface-visibility: hidden para evitar que se muestre
+   el contenido de la cara contraria de la tarjeta, ya que de lo
+   contrario podríamos verlo invertido.
+
+   Por último, giro el dorso 180 grados para que se muestre cuando demos
+   la vuelta a la tarjeta. */
 .carta__cara {
   position: absolute; inset: 0;
   display: grid; place-content: center; text-align: center;
@@ -90,13 +168,33 @@
 }
 .carta__dorso { background: var(--cafe); transform: rotateY(180deg); }
 
-/* Gira con el foco (teclado o toque en móvil) y con el ratón */
+/* En este caso configuro el mismo giro de 180 grados para dos
+   situaciones diferentes. Utilizo :focus para cuando la tarjeta recibe
+   el foco mediante el teclado o al tocarla.
+
+   En segundo lugar, utilizo la media query (hover: hover) para que el
+   navegador compruebe si el dispositivo permite realizar hover, ya que
+   en dispositivos como los móviles normalmente no tenemos esa
+   posibilidad.
+
+   De esta forma permito que el usuario pueda consultar ambas caras de la
+   tarjeta independientemente de cómo navegue. */
 .carta:focus { transform: perspective(900px) rotateY(180deg); }
 @media (hover: hover) {
   .carta:hover { transform: perspective(900px) rotateY(180deg); }
 }
-/* ---------- 5. APARICIÓN AL HACER SCROLL ---------- */
-/* Solo si el navegador lo soporta; si no, los pasos se ven normales */
+
+/* En este bloque utilizo @supports para comprobar si el navegador es
+   compatible con animation-timeline, ya que de lo contrario quiero que
+   los elementos se muestren con normalidad.
+
+   Reutilizo la animación aparecer que he definido anteriormente, pero en
+   este caso utilizo view() para que la animación dependa del
+   desplazamiento que realiza el usuario por la página.
+
+   Mediante animation-range establezco en qué momento comienza y termina
+   la animación, consiguiendo que los pasos aparezcan progresivamente a
+   medida que el usuario hace scroll. */
 @supports (animation-timeline: view()) {
   .paso {
     animation: aparecer linear both;
@@ -105,8 +203,21 @@
   }
 }
 
-/* ---------- 6. MOVIMIENTO REDUCIDO ---------- */
-/* Para quien lo pide en su sistema: sin movimiento y sin decoración en bucle */
+/* En este bloque utilizo la media query prefers-reduced-motion para
+   comprobar si el usuario tiene configurada en su dispositivo la opción
+   de reducir el movimiento.
+
+   En caso de tenerla activada, deshabilito el desplazamiento suave y
+   reduzco la duración de las animaciones y transiciones para que sean
+   prácticamente instantáneas. También limito las animaciones a una única
+   repetición y utilizo !important para dar prioridad a estas propiedades
+   frente a las definidas anteriormente.
+
+   Por último, oculto el vapor de la taza, ya que es un elemento
+   decorativo que no aporta información al usuario.
+
+   Con esto mejoro la accesibilidad de la página para aquellas personas
+   que puedan ser sensibles al movimiento. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
