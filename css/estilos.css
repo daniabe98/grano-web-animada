@@ -1,0 +1,98 @@
+/* ==========================================================
+   estilos.css · Diseño y responsive (sin movimiento)
+   ========================================================== */
+
+/* Colores y tipografía de la marca */
+:root {
+  --crema: #f6efe6;
+  --cafe: #2b1d16;
+  --tostado: #8a4b2a;
+  --acento: #d9822b;
+  --suave: #6e5b50;
+  --texto: "Segoe UI", system-ui, sans-serif;
+  --titulos: Georgia, "Times New Roman", serif;
+  --radio: 16px;
+  --ancho: 1100px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { margin: 0; font: 400 1.05rem/1.65 var(--texto); background: var(--crema); color: var(--cafe); }
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.1; margin: 0 0 .5em; }
+a { color: inherit; }
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--cafe); color: var(--crema); padding: .5rem 1rem; }
+
+/* Cabecera fija */
+.cabecera {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .5rem 1.5rem; padding: .9rem clamp(1rem, 4vw, 2.5rem);
+  background: rgb(246 239 230 / .92); border-bottom: 1px solid rgb(43 29 22 / .1);
+}
+.logo { font: 700 1.5rem var(--titulos); text-decoration: none; }
+.logo span { color: var(--acento); }
+.menu { display: flex; gap: 1.2rem; list-style: none; margin: 0; padding: 0; }
+.menu a { position: relative; text-decoration: none; font-weight: 600; padding: .2rem 0; }
+
+/* Hero */
+.hero {
+  min-height: 82vh; display: grid; align-content: center; justify-items: start; gap: 1rem;
+  padding: 3rem clamp(1rem, 6vw, 5rem);
+  background: radial-gradient(circle at 85% 30%, rgb(217 130 43 / .18), transparent 45%);
+}
+.hero__pre { margin: 0; color: var(--tostado); font-weight: 600; letter-spacing: .04em; }
+.hero__titulo { font-size: clamp(2.6rem, 8vw, 5.5rem); max-width: 12ch; margin: 0; }
+.hero__titulo em { color: var(--tostado); }
+.hero__texto { max-width: 46ch; color: var(--suave); margin: 0; }
+.boton {
+  display: inline-block; border: 0; border-radius: 999px; padding: .85rem 1.6rem;
+  background: var(--cafe); color: var(--crema); font: 600 1rem var(--texto);
+  text-decoration: none; cursor: pointer;
+}
+
+/* La taza, dibujada solo con CSS */
+.taza { position: relative; width: 86px; height: 58px; margin-bottom: 1.6rem; background: var(--tostado); border-radius: 0 0 40px 40px; }
+.taza::after { content: ""; position: absolute; right: -22px; top: 10px; width: 26px; height: 26px; border: 7px solid var(--tostado); border-left: 0; border-radius: 0 50% 50% 0; }
+.vapor { position: absolute; bottom: 100%; width: 8px; height: 34px; margin-bottom: 6px; border-radius: 8px; background: rgb(43 29 22 / .18); }
+.vapor:nth-child(1) { left: 18px; }
+.vapor:nth-child(2) { left: 39px; height: 44px; }
+.vapor:nth-child(3) { left: 60px; }
+
+/* Secciones */
+.seccion { width: min(100% - 2rem, var(--ancho)); margin-inline: auto; padding-block: clamp(3rem, 8vw, 5.5rem); }
+.seccion h2 { font-size: clamp(2rem, 5vw, 3rem); }
+.seccion__intro { color: var(--suave); margin-top: -.5rem; }
+
+/* Carta: de momento, frente y dorso uno debajo de otro (sin 3D) */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.carta { background: #fff; border-radius: var(--radio); min-height: 220px; }
+.carta__cara { padding: 1.4rem; border-radius: var(--radio); }
+.carta__frente { text-align: center; }
+.carta__icono { display: block; font-size: 2.6rem; }
+.carta__frente p { margin: 0; font-weight: 700; color: var(--tostado); }
+.carta__dorso { background: var(--cafe); color: var(--crema); }
+.carta__dorso h3 { font-size: 1.1rem; }
+.carta__dorso p { margin: 0; font-size: .95rem; opacity: .9; }
+
+/* Pasos del proceso */
+.pasos { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+.paso { background: #fff; border-radius: var(--radio); padding: 1.4rem 1.6rem; border-left: 6px solid var(--acento); }
+.paso b { color: var(--acento); }
+.paso h3 { margin: .2rem 0; }
+.paso p { margin: 0; color: var(--suave); }
+
+/* Reserva: el label se ve encima del input gracias a column-reverse */
+.reserva { background: var(--cafe); color: var(--crema); border-radius: 24px; padding: clamp(2rem, 6vw, 3.5rem); margin-bottom: 3rem; }
+.formulario { display: grid; gap: 1rem; max-width: 420px; margin-top: 1rem; }
+.campo { display: flex; flex-direction: column-reverse; gap: .3rem; }
+.campo label { font-weight: 600; }
+.campo input { width: 100%; font: inherit; padding: .8rem 1rem; border-radius: 12px; border: 2px solid rgb(246 239 230 / .3); background: transparent; color: var(--crema); }
+.reserva .boton { justify-self: start; background: var(--acento); color: var(--cafe); }
+
+.pie { text-align: center; padding: 2rem 1rem; color: var(--suave); font-size: .9rem; }
+
+/* Responsive: a partir de tableta, pasos en dos columnas */
+@media (min-width: 768px) {
+  .pasos { grid-template-columns: repeat(2, 1fr); }
+}

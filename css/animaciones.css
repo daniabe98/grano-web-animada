@@ -1,0 +1,13 @@
+/* ==========================================================
+   animaciones.css · La capa de movimiento
+   Carácter: cálido y pausado, como una cafetería tranquila
+   ========================================================== */
+
+/* ---------- 1. TOKENS DE MOVIMIENTO ---------- */
+:root {
+  --dur-rapida: 160ms;   /* respuesta a hover y pulsaciones */
+  --dur-media: 320ms;    /* subrayados y etiquetas */
+  --dur-lenta: 700ms;    /* entradas y giros de tarjeta */
+  --curva-suave: cubic-bezier(.2, .8, .2, 1);    /* llega frenando */
+  --curva-rebote: cubic-bezier(.34, 1.56, .64, 1); /* pequeño rebote */
+}
