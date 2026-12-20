@@ -72,3 +72,26 @@
 .vapor { animation: vapor 3s ease-out infinite; }
 .vapor:nth-child(2) { animation-delay: .8s; }
 .vapor:nth-child(3) { animation-delay: 1.6s; }
+/* ---------- 4. TARJETAS 3D ---------- */
+
+/* La tarjeta gira sobre el eje Y; perspective() da la profundidad */
+.carta {
+  position: relative; background: none; cursor: pointer;
+  transform: perspective(900px) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform var(--dur-lenta) var(--curva-suave);
+}
+/* Las dos caras, superpuestas; la de atrás no se ve al estar girada */
+.carta__cara {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; text-align: center;
+  background: #fff;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.carta__dorso { background: var(--cafe); transform: rotateY(180deg); }
+
+/* Gira con el foco (teclado o toque en móvil) y con el ratón */
+.carta:focus { transform: perspective(900px) rotateY(180deg); }
+@media (hover: hover) {
+  .carta:hover { transform: perspective(900px) rotateY(180deg); }
+}
