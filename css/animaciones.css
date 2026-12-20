@@ -48,3 +48,27 @@
 .campo input { padding-top: 1.3rem; padding-bottom: .4rem; }
 .campo input:focus + label,
 .campo input:not(:placeholder-shown) + label { transform: translateY(-.6rem) scale(.75); opacity: .8; }
+/* ---------- 3. ANIMACIONES CON @KEYFRAMES ---------- */
+
+/* Usa "translate" (no "transform") para no pisar el hover del botón */
+@keyframes aparecer {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+/* Entrada escalonada del hero: guía la lectura de arriba abajo */
+.hero__pre, .hero__titulo, .hero__texto, .hero .boton {
+  animation: aparecer var(--dur-lenta) var(--curva-suave) both;
+}
+.hero__titulo { animation-delay: 120ms; }
+.hero__texto  { animation-delay: 240ms; }
+.hero .boton  { animation-delay: 360ms; }
+
+/* Vapor de la taza: decorativo, en bucle y muy sutil */
+@keyframes vapor {
+  0%   { opacity: 0;  transform: translateY(8px) scaleX(1); }
+  40%  { opacity: .8; }
+  100% { opacity: 0;  transform: translateY(-26px) scaleX(1.8); }
+}
+.vapor { animation: vapor 3s ease-out infinite; }
+.vapor:nth-child(2) { animation-delay: .8s; }
+.vapor:nth-child(3) { animation-delay: 1.6s; }
