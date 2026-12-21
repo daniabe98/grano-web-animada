@@ -4,6 +4,17 @@ Este registro sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+Primera entrega estable de East Crema Grain. La carta permite consultar el origen de cuatro cafés con ratón, teclado o toque. El formulario de catas es una demostración visual.
+
+### Añadido
+
+- README con instrucciones de ejecución local, estructura del proyecto, convenciones de Git y aprendizajes.
+- Registro de cambios con enlaces a los hitos de desarrollo.
+- Capturas de la web a 360 y 1280 px y del historial de commits.
+- Informes de accesibilidad de Lighthouse 13.9.1 con 100/100 en móvil y escritorio.
+
 ## [0.7.1] - 2026-12-20
 
 ### Añadido
@@ -60,7 +71,8 @@ Este registro sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) 
 
 - Estructura HTML de la sesión con navegación, portada, carta, proceso de elaboración y formulario de reserva.
 
-[Unreleased]: https://github.com/daniabe98/grano-web-animada/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/daniabe98/grano-web-animada/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/daniabe98/grano-web-animada/compare/v0.7.1...v1.0.0
 [0.7.1]: https://github.com/daniabe98/grano-web-animada/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/daniabe98/grano-web-animada/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/daniabe98/grano-web-animada/compare/v0.5.0...v0.6.0

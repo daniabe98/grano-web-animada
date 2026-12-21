@@ -18,6 +18,8 @@ Durante el desarrollo del proyecto se han utilizado Conventional Commits, Keep a
 [![Versionado semántico](https://img.shields.io/badge/SemVer-3F4551?style=flat-square)](https://semver.org/lang/es/)
 [![Licencia MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
+[![Última versión](https://img.shields.io/github/v/release/daniabe98/grano-web-animada?style=flat-square&color=0057B8)](https://github.com/daniabe98/grano-web-animada/releases/latest)
+
 **Acceso a la web**
 
 [![Ver East Crema Grain en GitHub Pages](https://img.shields.io/badge/Ver_la_web-GitHub_Pages-0057B8?style=for-the-badge&logo=github)](https://daniabe98.github.io/grano-web-animada/)
@@ -188,7 +190,7 @@ Durante el desarrollo inicial he utilizado versiones `0.x.x`. Una vez completada
 | [v0.6.0](https://github.com/daniabe98/grano-web-animada/tree/v0.6.0) | Animaciones vinculadas al desplazamiento y movimiento reducido. |
 | [v0.7.0](https://github.com/daniabe98/grano-web-animada/tree/v0.7.0) | Personalización de la identidad visual y comentarios CSS. |
 | [v0.7.1](https://github.com/daniabe98/grano-web-animada/tree/v0.7.1) | Incorporación del favicon. |
-| `v1.0.0` | Primera versión estable prevista para la entrega completa. |
+| [v1.0.0](https://github.com/daniabe98/grano-web-animada/releases/tag/v1.0.0) | Primera entrega estable con documentación y capturas. |
 
 Por ejemplo, al [comparar v0.4.0 con v0.5.0](https://github.com/daniabe98/grano-web-animada/compare/v0.4.0...v0.5.0) se pueden revisar las reglas CSS que introdujeron el giro de las tarjetas.
 
